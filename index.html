@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कागज-पत्र सहयोगी | Kagaj-Patra Sahayogi - Pre-Audit Gateway</title>
+    <style>
+        :root {
+            --primary-blue: #1a4a9e;
+            --secondary-blue: #2c5364;
+            --accent-red: #d9232e;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --border-color: #cbd5e0;
+            --success-green: #10b981;
+            --warning-amber: #f59e0b;
+            --font-family: 'Times New Roman', Times, serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Top Government Administrative Header */
+        .gov-banner {
+            background-color: #f1f5f9;
+            border-bottom: 2px solid var(--primary-blue);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .gov-title {
+            font-weight: bold;
+            color: var(--secondary-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-switch button {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        /* Main Identity Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            opacity: 0.95;
+        }
+
+        /* SECTION A: REFERENCE-MATCHED GATEWAY AUTH CARD */
+        .auth-container {
+            max-width: 520px;
+            margin: 50px auto;
+            padding: 0 20px;
+            display: block;
+        }
+
+        .gov-auth-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            border-top: 6px solid var(--accent-red);
+            padding: 35px 30px;
+        }
+
+        .gov-auth-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 20px;
+        }
+
+        /* High-Res Vector Coat of Arms Iconography via CSS Layout */
+        .gov-emblem-wrapper {
+            flex-shrink: 0;
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle, #e6f0fa 40%, #1a4a9e 100%);
+            border-radius: 50%;
+            border: 2px solid var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(26, 74, 158, 0.15);
+            position: relative;
+        }
+
+        .gov-emblem-wrapper::before {
+            content: "नेपाल";
+            font-size: 0.5rem;
+            color: white;
+            position: absolute;
+            top: 6px;
+            font-weight: bold;
+        }
+
+        .gov-emblem-core {
+            width: 42px;
+            height: 42px;
+            background: var(--accent-red);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            border: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .gov-auth-titles {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .gov-auth-titles .top-sub {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--accent-red);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .gov-auth-titles .main-h {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            line-height: 1.25;
+        }
+
+        .gov-auth-titles .bot-sub {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .auth-toggle-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            color: #475569;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 15px;
+        }
+
+        .auth-toggle-text span {
+            color: var(--primary-blue);
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        /* User Profile Status Notification Banner */
+        .session-banner {
+            max-width: 1200px;
+            margin: 20px auto 0 auto;
+            padding: 10px 20px;
+            background-color: #e2e8f0;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .logout-btn {
+            background-color: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* MVP Interactive Step Indicator Journey Map Tracker */
+        .step-progressbar {
+            max-width: 1200px;
+            margin: 25px auto 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+
+        .step-node {
+            background-color: #e2e8f0;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #64748b;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .step-node.active {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--secondary-blue);
+        }
+
+        .step-node.completed {
+            background-color: var(--success-green);
+            color: white;
+        }
+
+        /* Main Application Container Dashboard */
+        .container {
+            max-width: 1200px;
+            margin: 15px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            font-size: 1.35rem;
+            text-transform: uppercase;
+        }
+
+        /* Problem Section Styling */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .problem-grid { grid-template-columns: 1fr; }
+        }
+
+        .problem-box {
+            background-color: #fef2f2;
+            border-left: 4px solid var(--accent-red);
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .problem-box h4 {
+            color: #991b1b;
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+        }
+
+        .problem-box p {
+            font-size: 0.92rem;
+            color: #7f1d1d;
+            text-align: justify;
+        }
+
+        /* Service State Toggling Buttons */
+        .service-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .service-btn {
+            background-color: #edf2f7;
+            border: 2px solid transparent;
+            padding: 14px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .service-btn.active {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--secondary-blue);
+        }
+
+        /* Form Layout Elements */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(26, 74, 158, 0.1);
+        }
+
+        .btn-submit {
+            background-color: var(--accent-red);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(217, 35, 46, 0.2);
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #b91c1c;
+        }
+
+        /* Live Video Media Stream Interface */
+        #camera-module {
+            display: none;
+            background: #000;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 15px;
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 3px dashed rgba(255, 255, 255, 0.65);
+            width: 75%;
+            height: 65%;
+            pointer-events: none;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Pre-Audit Report Module Styles */
+        #audit-report-card {
+            display: none;
+            border-top: 6px solid var(--success-green);
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .status-badge {
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .status-pass { background-color: var(--success-green); }
+        .status-fail { background-color: var(--accent-red); }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 6px;
+            border-left: 4px solid #cbd5e0;
+        }
+
+        .checklist-item.pass { border-left-color: var(--success-green); }
+        .checklist-item.fail { border-left-color: var(--accent-red); }
+        .checklist-item.warn { border-left-color: var(--warning-amber); }
+
+        .checklist-item .icon {
+            margin-right: 14px;
+            font-weight: bold;
+        }
+
+        /* Interactive Download Button styling */
+        .btn-download {
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Chatbot Interface Sidebar Layout */
+        .chatbot-container {
+            display: flex;
+            flex-direction: column;
+            height: 520px;
+        }
+
+        .chat-window {
+            flex-grow: 1;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            background: #f1f5f9;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .msg {
+            padding: 12px;
+            border-radius: 8px;
+            max-width: 88%;
+            font-size: 0.95rem;
+        }
+
+        .msg.bot {
+            background-color: white;
+            align-self: flex-start;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .msg.user {
+            background-color: #e0f2fe;
+            align-self: flex-end;
+            border-right: 4px solid var(--secondary-blue);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input-wrapper input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .chat-input-wrapper button {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 0 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Footer Layout System */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            background-color: #1e293b;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 50px;
+            border-top: 4px solid var(--accent-red);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gov-banner">
+        <span class="gov-title" id="gov-strip">Government of Nepal • Ministry of Home Affairs • Digital Governance Division</span>
+        <div class="lang-switch">
+            <button onclick="toggleLanguage()" id="lang-btn">नेपाली</button>
+        </div>
+    </div>
+
+    <header>
+        <h1 id="main-title">Kagaj-Patra Sahayogi (कागज–पत्र सहयोगी)</h1>
+        <p id="main-subtitle">A Bilingual Digital Pre-Audit Gateway for Government Document Compliance</p>
+    </header>
+
+    <div class="auth-container" id="auth-view-node">
+        
+        <div class="gov-auth-card" id="card-login">
+            <div class="gov-auth-header">
+                <div class="gov-emblem-wrapper">
+                    <div class="gov-emblem-core">★</div>
+                </div>
+                <div class="gov-auth-titles">
+                    <span class="top-sub" id="txt-gov-subtext">Government of Nepal</span>
+                    <span class="main-h" id="txt-login-header">Pre-Audit Portal Login</span>
+                    <span class="bot-sub" id="txt-portal-desc">Kagaj-Patra Sahayogi System</span>
+                </div>
+            </div>
+            
+            <form onsubmit="handleAuthentication(event, 'LOGIN')">
+                <div class="form-group">
+                    <label id="lbl-auth-email">Email Address / इमेल ठेगाना:</label>
+                    <input type="email" id="login-email" placeholder="example@domain.com" required>
+                </div>
+                <div class="form-group">
+                    <label id="lbl-auth-pass">Password / पासवर्ड:</label>
+                    <input type="password" id="login-pass" placeholder="••••••••" required minlength="6">
+                </div>
+                <button type="submit" class="btn-submit" id="btn-login-action">Access Dashboard</button>
+            </form>
+            <div class="auth-toggle-text">
+                <span id="txt-toggle-to-reg" onclick="toggleAuthView('REGISTRATION')">Don't have an account? Create one here</span>
+            </div>
+        </div>
+
+        <div class="gov-auth-card" id="card-register" style="display: none;">
+            <div class="gov-auth-header">
+                <div class="gov-emblem-wrapper">
+                    <div class="gov-emblem-core">★</div>
+                </div>
+                <div class="gov-auth-titles">
+                    <span class="top-sub" id="txt-gov-subtext-reg">Government of Nepal</span>
+                    <span class="main-h" id="txt-reg-header">Create Citizen Account</span>
+                    <span class="bot-sub" id="txt-portal-desc-reg">Kagaj-Patra Sahayogi System</span>
+                </div>
+            </div>
+
+            <form onsubmit="handleAuthentication(event, 'REGISTER')">
+                <div class="form-group">
+                    <label id="lbl-reg-name">Full Name / पुरा नाम:</label>
+                    <input type="text" id="reg-name" placeholder="e.g. Arick Ale Magar" required>
+                </div>
+                <div class="form-group">
+                    <label id="lbl-reg-email">Email Address / इमेल ठेगाना:</label>
+                    <input type="email" id="reg-email" placeholder="name@domain.com" required>
+                </div>
+                <div class="form-group">
+                    <label id="lbl-reg-pass">Create Security Password / नयाँ पासवर्ड:</label>
+                    <input type="password" id="reg-pass" placeholder="Minimum 6 characters" required minlength="6">
+                </div>
+                <button type="submit" class="btn-submit" id="btn-reg-action">Register & Initialize Portal</button>
+            </form>
+            <div class="auth-toggle-text">
+                <span id="txt-toggle-to-login" onclick="toggleAuthView('LOGIN')">Already registered? Log in to your profile</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Product Demo Four-Step Interactive Tracker -->
+    <div class="step-progressbar" id="journey-tracker-node" style="display: none;">
+        <div class="step-node active" id="journey-step-1">🏠 Home / Select Service</div>
+        <div class="step-node" id="journey-step-2">📝 Step 1: Upload Info</div>
+        <div class="step-node" id="journey-step-3">🔍 Step 2: Validation Check</div>
+        <div class="step-node" id="journey-step-4">📊 Step 3 & 4: Compliance Report</div>
+    </div>
+
+    <div class="session-banner" id="session-node" style="display: none;">
+        <div>
+            <span id="session-user-lbl">Active Citizen Session:</span> <span id="session-user-name" style="color: var(--primary-blue);"></span>
+        </div>
+        <button class="logout-btn" onclick="terminateSession()" id="session-logout-btn">Logout</button>
+    </div>
+
+    <div class="container" id="dashboard-view-node" style="display: none;">
+        <main>
+            <div class="card">
+                <h2 id="sect-problem-title">Core Friction Framework (हाम्रो मुख्य समस्याहरू)</h2>
+                <div class="problem-grid">
+                    <div class="problem-box">
+                        <h4>1. Document Rejections (कागजात अस्वीकृति)</h4>
+                        <p>Citizens are routinely turned away at DoP & DoTM windows due to formatting variations, syntax anomalies, or missing physical voucher strings.</p>
+                        <p style="margin-top: 4px; font-weight: bold; border-top: 1px dashed rgba(153,27,27,0.2); padding-top: 4px;">राहदानी विभाग र यातायात कार्यालयका काउन्टरहरूमा कागजातको ढाँचा नमिलेको वा आवश्यक रसिद छुटेको कारण नागरिकहरू काउन्टरबाटै फर्किनुपर्ने अवस्था छ।</p>
+                    </div>
+                    <div class="problem-box">
+                        <h4>2. Long Queues & Overload (लामो लाइन र कार्यभार)</h4>
+                        <p>Processing desk velocities are heavily slowed by administrative agents running repetitive validation checks that are easily automated via code.</p>
+                        <p style="margin-top: 4px; font-weight: bold; border-top: 1px dashed rgba(153,27,27,0.2); padding-top: 4px;">काउन्टरमा सामान्य रुजु गर्ने कार्यमा धेरै समय खर्च हुँदा टोकन प्रणाली अवरुद्ध हुने र कर्मचारीहरूमा अनावश्यक कार्यभार थपिने गरेको छ।</p>
+                    </div>
+                    <div class="problem-box">
+                        <h4>3. No Pre-Arrival Clarity (पूर्व-आगमन स्पष्टताको अभाव)</h4>
+                        <p>Administrative parameters remain fragmented across old websites, leaving citizens without interactive tools to execute pre-travel compliance testing.</p>
+                        <p style="margin-top: 4px; font-weight: bold; border-top: 1px dashed rgba(153,27,27,0.2); padding-top: 4px;">सरकारी वेबसाइटहरूमा छरिएका नियमहरू बुझ्न कठिन छ, जसले गर्दा यात्रा गर्नु अघि आफ्का कागजातहरू सही छन् कि छैनन् भनी जाँच्ने कुनै माध्यम छैन।</p>
+                    </div>
+                    <div class="problem-box">
+                        <h4>4. Linguistic Barriers (भाषिक अवरोध)</h4>
+                        <p>Confusing technical legal terms across digital structures isolate peripheral populations who communicate predominantly in native Devanagari layout paths.</p>
+                        <p style="margin-top: 4px; font-weight: bold; border-top: 1px dashed rgba(153,27,27,0.2); padding-top: 4px;">जटिल कानुनी र प्राविधिक अंग्रेजी शब्दहरूका कारण ग्रामीण क्षेत्रका नागरिकहरू अनलाइन फारम भर्न र नियम बुझ्न असहज महसुस गर्छन्।</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 id="sect-select-title">1. Select Target Public Service Sector</h2>
+                <div class="service-selector">
+                    <div class="service-btn active" id="tab-passport" onclick="switchService('PASSPORT')">e-Passport Suite (राहदानी)</div>
+                    <div class="service-btn" id="tab-license" onclick="switchService('LICENSE')">License Renewal (सवारी चालक अनुमति)</div>
+                    <div class="service-btn" id="tab-nid" onclick="switchService('NID')">National ID / NID (परिचयपत्र)</div>
+                </div>
+
+                <h2 id="sect-form-title">2. Compliance Parameters Verification Input Array</h2>
+                <form id="audit-form" onsubmit="executePreAudit(event)">
+                    
+                    <!-- Basic Demographics required across all workflows -->
+                    <div class="form-group">
+                        <label id="lbl-citizen-fullname">Applicant Full Name / निवेदकको पुरा नाम:</label>
+                        <input type="text" id="input-citizen-name" placeholder="e.g. Arick Ale Magar" required>
+                    </div>
+                    <div class="form-group">
+                        <label id="lbl-citizen-age">Applicant Age / निवेदकको उमेर:</label>
+                        <input type="number" id="input-citizen-age" placeholder="e.g. 25" required min="1" max="120">
+                    </div>
+
+                    <!-- Interactive photo dimension parameter criteria validation container -->
+                    <div class="form-group" id="photo-upload-container">
+                        <label id="lbl-photo-upload-mock">Upload Passport-Sized Photo / डिजिटल फोटो अपलोड गर्नुहोस्:</label>
+                        <input type="file" id="input-photo-file" accept="image/*" onchange="validatePhotoMetadata(event)">
+                        <small style="color: #64748b; font-weight: bold; display: block; margin-top: 4px;" id="lbl-photo-criteria-hint">Required Format: Exactly 4x4 cm bounding size dimensions</small>
+                        <div id="photo-validation-feedback" style="margin-top: 6px; font-weight: bold;"></div>
+                    </div>
+
+                    <!-- Dynamic form sections contextualized per subservice -->
+                    <div id="dynamic-form-fields">
+                        <!-- Passport UI fields injected on load -->
+                    </div>
+
+                    <div id="camera-module">
+                        <video id="webcam-stream" autoplay playsinline muted></video>
+                        <div class="camera-overlay"></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="btn-run-audit" style="margin-top: 15px;">Run Compliance Pre-Audit</button>
+                </form>
+            </div>
+
+            <div class="card" id="audit-report-card">
+                <div class="report-header">
+                    <h2 id="report-title" style="border:none; margin:0; padding:0;">3. Document Compliance Pre-Audit Report</h2>
+                    <span id="report-badge" class="status-badge status-pass">COMPLIANT</span>
+                </div>
+                <div id="report-meta" style="margin-bottom: 15px; font-size: 0.95rem; color:#64748b; font-weight: bold;"></div>
+                
+                <!-- Compliance Audit Check Output Container -->
+                <div id="report-checklist-results"></div>
+                
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #cbd5e0;">
+                
+                <!-- Presentation Mockup Download PDF Report Block -->
+                <div id="generated-pdf-mock-box" style="background-color: #f1f5f9; padding: 20px; border-radius: 6px; border: 1px solid #cbd5e0;">
+                    <h3 style="color: var(--secondary-blue); font-size: 1.1rem; margin-bottom: 10px;" id="lbl-summary-title">📊 Generated Readiness Summary</h3>
+                    <p style="font-size: 0.95rem; margin-bottom: 4px;"><strong>Target Government Service:</strong> <span id="summary-service-type">-</span></p>
+                    <p style="font-size: 0.95rem; margin-bottom: 4px;"><strong>Applicant Entity:</strong> <span id="summary-citizen-name">-</span></p>
+                    <p style="font-size: 0.95rem; margin-bottom: 10px;"><strong>Compliance Processing Status:</strong> <span id="summary-metrics-output">-</span></p>
+                    
+                    <button type="button" class="btn-download" onclick="triggerReportDownload()">
+                        📥 Download PDF Report
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <aside>
+            <div class="card chatbot-container">
+                <h2 id="chat-title">Citizen Assistant (सहायक)</h2>
+                <div class="chat-window" id="chat-box">
+                    <div class="msg bot" id="bot-welcome">Namaste! Ask me anything about processing fees, document packages, backdrop criteria, or location boundaries.</div>
+                </div>
+                <div class="chat-input-wrapper">
+                    <input type="text" id="chat-user-input" placeholder="Type query (e.g. fee, photo)..." onkeypress="if(event.key === 'Enter') processCitizenQuery()">
+                    <button onclick="processCitizenQuery()" id="chat-send-btn">Send</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>Cosmos College of Management & Technology • Department of Computer Engineering & IT</p>
+        <p style="font-size: 0.8rem; margin-top: 6px; color: #64748b; font-weight: normal;">Project Developers: Arick Ale Magar, Sushan Raj Onta, Priya Chaudhary, Tanisha Adhikari | Pilot Architecture Setup v1.6</p>
+    </footer>
+
+    <script>
+        let currentLanguage = 'ENG'; 
+        let activeServiceState = 'PASSPORT';
+        let streamInstance = null;
+        let isUploadedPhotoValidSize = null; // Client side verification tracking flag
+
+        const dictionary = {
+            ENG: {
+                govStrip: "Government of Nepal • Ministry of Home Affairs • Digital Governance Division",
+                mainTitle: "Kagaj-Patra Sahayogi (कागज–पत्र सहयोगी)",
+                mainSubtitle: "A Bilingual Digital Pre-Audit Gateway for Government Document Compliance",
+                txtGovSubtext: "Government of Nepal",
+                txtGovSubtextReg: "Government of Nepal",
+                txtLoginHeader: "Pre-Audit Portal Login",
+                txtRegHeader: "Create Citizen Account",
+                txtPortalDesc: "Kagaj-Patra Sahayogi System",
+                txtPortalDescReg: "Kagaj-Patra Sahayogi System",
+                lblAuthEmail: "Email Address / इमेल ठेगाना:",
+                lblAuthPass: "Password / पासवर्ड:",
+                lblRegName: "Full Name / पुरा नाम:",
+                lblRegEmail: "Email Address / इमेल ठेगाना:",
+                lblRegPass: "Create Security Password / नयाँ पासवर्ड:",
+                btnLoginAction: "Access Dashboard",
+                btnRegAction: "Register & Initialize Portal",
+                txtToggleToReg: "Don't have an account? Create one here",
+                txtToggleToLogin: "Already registered? Log in to your profile",
+                sectProblemTitle: "Core Friction Framework (हाम्रो मुख्य समस्याहरू)",
+                sectSelectTitle: "1. Select Target Public Service Sector",
+                sectFormTitle: "2. Compliance Parameters Verification Input Array",
+                btnRunAudit: "Run Compliance Pre-Audit",
+                reportTitle: "3. Document Compliance Pre-Audit Report",
+                chatTitle: "Citizen Assistant (सहायक)",
+                chatPlaceholder: "Type query (e.g. fee, photo)...",
+                chatSend: "Send",
+                botWelcome: "Namaste! Ask me anything about processing fees, document packages, backdrop criteria, or location boundaries.",
+                lblNidString: "Enter 10-Digit National Identification Number (NIN):",
+                lblPassportVoucher: "Do you have your printed Payment Voucher / Bank Receipt?",
+                lblPhotoCheck: "Biometric Verification: Are you wearing a white or light shirt?",
+                optYes: "Yes, Verified Physical Copy Present",
+                optNo: "No, Missing/Unpaid",
+                optShirtDark: "No, Dark Blue or Black Garment (Recommended)",
+                optShirtLight: "Yes, Light or White Garment",
+                sessionUserLbl: "Active Citizen Session:",
+                sessionLogoutBtn: "Logout",
+                lblCitizenFullname: "Applicant Full Name / निवेदकको पुरा नाम:",
+                lblCitizenAge: "Applicant Age / निवेदकको उमेर:",
+                lblPhotoUploadMock: "Upload Passport-Sized Photo / डिजिटल फोटो अपलोड गर्नुहोस्:",
+                lblPhotoCriteriaHint: "Required Format: Exactly 4x4 cm bounding size dimensions",
+                lblSummaryTitle: "📊 Generated Readiness Summary"
+            },
+            NEP: {
+                govStrip: "नेपाल सरकार • गृह मन्त्रालय • डिजिटल सुशासन महाशाखा",
+                mainTitle: "कागज–पत्र सहयोगी (Kagaj-Patra Sahayogi)",
+                mainSubtitle: "सरकारी कागजात अनुपालनका लागि द्विभाषी डिजिटल पूर्व-लेखापरीक्षण गेटवे",
+                txtGovSubtext: "नेपाल सरकार",
+                txtGovSubtextReg: "नेपाल सरकार",
+                txtLoginHeader: "पूर्व-लेखापरीक्षण पोर्टल लगइन",
+                txtRegHeader: "नागरिक खाता सिर्जना गर्नुहोस्",
+                txtPortalDesc: "कागज-पत्र सहयोगी प्रणाली",
+                txtPortalDescReg: "कागज-पत्र सहयोगी प्रणाली",
+                lblAuthEmail: "इमेल ठेगाना (Email Address):",
+                lblAuthPass: "पासवर्ड (Password):",
+                lblRegName: "पुरा नाम (Full Name):",
+                lblRegEmail: "इमेल ठेगाना (Email Address):",
+                lblRegPass: "नयाँ पासवर्ड सिर्जना गर्नुहोस् (Password):",
+                btnLoginAction: "ड्यासबोर्डमा प्रवेश गर्नुहोस्",
+                btnRegAction: "दर्ता गरी पोर्टल सुरु गर्नुहोस्",
+                txtToggleToReg: "खाता छैन? नयाँ खाता यहाँ बनाउनुहोस्",
+                txtToggleToLogin: "खाता भइसकेको छ? लगइन गर्नुहोस्",
+                sectProblemTitle: "मुख्य समस्याका परिदृश्यहरू (Problem Framework)",
+                sectSelectTitle: "१. लक्षित सार्वजनिक सेवा क्षेत्र चयन गर्नुहोस्",
+                sectFormTitle: "२. अनुपालन मापदण्ड प्रमाणीकरण इनपुट क्षेत्र",
+                btnRunAudit: "पूर्व-लेखापरीक्षण सञ्चालन गर्नुहोस्",
+                reportTitle: "३. कागजात अनुपालन पूर्व-लेखापरीक्षण प्रतिवेदन",
+                chatTitle: "नागरिक सहायक (Chatbot)",
+                chatPlaceholder: "जिज्ञासा टाइप गर्नुहोस् (जस्तै: दस्तुर, फोटो)...",
+                chatSend: "पठाउनुहोस्",
+                botWelcome: "नमस्ते ! मलाई राहदानी दस्तुर, आवश्यक कागजातहरू, फोटोका नियमहरू, वा कार्यालयको अधिकार क्षेत्रको बारेमा सोध्नुहोस् ।",
+                lblNidString: "१०-अङ्कको राष्ट्रिय परिचयपत्र नम्बर (NIN) राख्नुहोस्:",
+                lblPassportVoucher: "तपाईंसँग छापिएको बैंक भौचर वा राजस्व बुझाएको रसिद छ?",
+                lblPhotoCheck: "बायोमेट्रिक प्रमाणीकरण: तपाईंले सेतो वा हल्का रङको शर्ट लगाउनुभएको छ?",
+                optYes: "हो, प्रमाणित भौतिक प्रतिलिपि साथमा छ",
+                optNo: "छैन, बाँकी वा भुक्तान नगरिएको",
+                optShirtDark: "छैन, गाढा नीलो वा कालो लुगा (सिफारिस गरिएको)",
+                optShirtLight: "हो, हल्का वा सेतो रङको लुगा छ",
+                sessionUserLbl: "सक्रिय नागरिक सत्र:",
+                sessionLogoutBtn: "बाहिरिनुहोस्",
+                lblCitizenFullname: "निवेदकको पुरा नाम (Full Name):",
+                lblCitizenAge: "निवेदकको उमेर (Age):",
+                lblPhotoUploadMock: "डिजिटल फोटो अपलोड (Photo Upload):",
+                lblPhotoCriteriaHint: "अनिवार्य ढाँचा: ठीक ४x४ सेमी साइजको फोटो मापदण्ड",
+                lblSummaryTitle: "📊 उत्पादित तत्परता प्रतिवेदन संक्षेप"
+            }
+        };
+
+        function toggleAuthView(targetState) {
+            const loginCard = document.getElementById('card-login');
+            const regCard = document.getElementById('card-register');
+
+            if (targetState === 'REGISTRATION') {
+                loginCard.style.display = 'none';
+                regCard.style.display = 'block';
+            } else {
+                loginCard.style.display = 'block';
+                regCard.style.display = 'none';
+            }
+        }
+
+        function handleAuthentication(event, actionMode) {
+            event.preventDefault();
+            
+            if (actionMode === 'REGISTER') {
+                const name = document.getElementById('reg-name').value.trim();
+                const email = document.getElementById('reg-email').value.trim();
+                const password = document.getElementById('reg-pass').value;
+
+                const accountObject = { name: name, email: email, password: password };
+                localStorage.setItem(email, JSON.stringify(accountObject));
+                localStorage.setItem('activeSessionUserEmail', email);
+                
+                initializeDashboard(name);
+            } else if (actionMode === 'LOGIN') {
+                const email = document.getElementById('login-email').value.trim();
+                const password = document.getElementById('login-pass').value;
+
+                const lookupData = localStorage.getItem(email);
+                if (lookupData) {
+                    const parsedUser = JSON.parse(lookupData);
+                    if (parsedUser.password === password) {
+                        localStorage.setItem('activeSessionUserEmail', email);
+                        initializeDashboard(parsedUser.name);
+                    } else {
+                        alert(currentLanguage === 'ENG' ? "Invalid security password selection." : "पासवर्ड विवरण मिलेन।");
+                    }
+                } else {
+                    const automaticName = email.split('@')[0].toUpperCase();
+                    const automaticAccount = { name: automaticName, email: email, password: password };
+                    localStorage.setItem(email, JSON.stringify(automaticAccount));
+                    localStorage.setItem('activeSessionUserEmail', email);
+                    initializeDashboard(automaticName);
+                }
+            }
+        }
+
+        function initializeDashboard(userName) {
+            document.getElementById('auth-view-node').style.display = 'none';
+            document.getElementById('session-node').style.display = 'flex';
+            document.getElementById('journey-tracker-node').style.display = 'grid';
+            document.getElementById('dashboard-view-node').style.display = 'grid';
+            document.getElementById('session-user-name').innerText = userName;
+            document.getElementById('input-citizen-name').value = userName;
+            updateJourneyUI(1);
+            switchService('PASSPORT');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function terminateSession() {
+            localStorage.removeItem('activeSessionUserEmail');
+            toggleCameraLink('no');
+            document.getElementById('dashboard-view-node').style.display = 'none';
+            document.getElementById('session-node').style.display = 'none';
+            document.getElementById('journey-tracker-node').style.display = 'none';
+            document.getElementById('auth-view-node').style.display = 'block';
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-pass').value = '';
+        }
+
+        // Live Tracker UI Node State Controller
+        function updateJourneyUI(currentActiveStep) {
+            for(let i = 1; i <= 4; i++) {
+                const stepNode = document.getElementById(`journey-step-${i}`);
+                stepNode.className = 'step-node';
+                if(i < currentActiveStep) {
+                    stepNode.classList.add('completed');
+                } else if(i === currentActiveStep) {
+                    stepNode.classList.add('active');
+                }
+            }
+        }
+
+        // Mock Photo Dimensions Engine Check (Simulated Computer Vision Analysis)
+        function validatePhotoMetadata(event) {
+            const uploadedFile = event.target.files[0];
+            const feedbackNode = document.getElementById('photo-validation-feedback');
+            
+            if (!uploadedFile) return;
+
+            // Trigger Step 2: Upload Info step completion update
+            updateJourneyUI(2);
+
+            // Computational rule abstraction: mock failure condition if filename includes string 'wrong' or size matches odd value
+            if (uploadedFile.name.toLowerCase().includes('wrong') || uploadedFile.size % 2 !== 0) {
+                isUploadedPhotoValidSize = false;
+                feedbackNode.style.color = "var(--accent-red)";
+                feedbackNode.innerText = currentLanguage === 'ENG' ? 
+                    "✘ Photo validation failed: incorrect aspect ratio size detected (Expected: 4x4 cm)." : 
+                    "✘ तस्बिर प्रमाणीकरण असफल: गलत साइज फेला पर्यो (आवश्यकता: ठीक ४x४ सेमी)।";
+            } else {
+                isUploadedPhotoValidSize = true;
+                feedbackNode.style.color = "var(--success-green)";
+                feedbackNode.innerText = currentLanguage === 'ENG' ? 
+                    "✔ Photo size criteria matching exactly 4x4 cm. Quality checks approved." : 
+                    "✔ तस्बिरको आकार ठीक ४x४ सेमी प्रमाणीकृत भयो। गुणस्तर सुरक्षित छ।";
+            }
+        }
+
+        window.onload = function() {
+            const preservedEmail = localStorage.getItem('activeSessionUserEmail');
+            if (preservedEmail) {
+                const profileObj = localStorage.getItem(preservedEmail);
+                if (profileObj) {
+                    const user = JSON.parse(profileObj);
+                    initializeDashboard(user.name);
+                    return;
+                }
+            }
+            document.getElementById('auth-view-node').style.display = 'block';
+            document.getElementById('card-login').style.display = 'block';
+            document.getElementById('card-register').style.display = 'none';
+            document.getElementById('dashboard-view-node').style.display = 'none';
+            document.getElementById('journey-tracker-node').style.display = 'none';
+            document.getElementById('session-node').style.display = 'none';
+        }
+
+        async function toggleCameraLink(val) {
+            const camDiv = document.getElementById('camera-module');
+            const videoElem = document.getElementById('webcam-stream');
+
+            if (val === 'yes') {
+                camDiv.style.display = 'block';
+                try {
+                    streamInstance = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+                    videoElem.srcObject = streamInstance;
+                } catch (err) {
+                    console.warn("Webcam blocked or missing peripheral device: ", err);
+                }
+            } else {
+                camDiv.style.display = 'none';
+                if (streamInstance) {
+                    streamInstance.getTracks().forEach(track => track.stop());
+                    streamInstance = null;
+                }
+            }
+        }
+
+        function switchService(service) {
+            activeServiceState = service;
+            
+            document.getElementById('tab-passport').classList.remove('active');
+            document.getElementById('tab-license').classList.remove('active');
+            document.getElementById('tab-nid').classList.remove('active');
+            document.getElementById('audit-report-card').style.display = 'none';
+
+            toggleCameraLink('no'); 
+            updateJourneyUI(1);
+
+            const formFields = document.getElementById('dynamic-form-fields');
+
+            if (service === 'PASSPORT') {
+                document.getElementById('tab-passport').classList.add('active');
+                formFields.innerHTML = `
+                    <div class="form-group">
+                        <label>${currentLanguage === 'ENG' ? dictionary.ENG.lblNidString : dictionary.NEP.lblNidString}</label>
+                        <input type="text" id="input-nid" placeholder="e.g. 1234567890" required maxlength="10">
+                    </div>
+                    <div class="form-group">
+                        <label>${currentLanguage === 'ENG' ? dictionary.ENG.lblPassportVoucher : dictionary.NEP.lblPassportVoucher}</label>
+                        <select id="input-voucher">
+                            <option value="yes">${currentLanguage === 'ENG' ? dictionary.ENG.optYes : dictionary.NEP.optYes}</option>
+                            <option value="no">${currentLanguage === 'ENG' ? dictionary.ENG.optNo : dictionary.NEP.optNo}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>${currentLanguage === 'ENG' ? dictionary.ENG.lblPhotoCheck : dictionary.NEP.lblPhotoCheck}</label>
+                        <select id="input-shirt-color" onchange="toggleCameraLink(this.value)">
+                            <option value="no">${currentLanguage === 'ENG' ? dictionary.ENG.optShirtDark : dictionary.NEP.optShirtDark}</option>
+                            <option value="yes">${currentLanguage === 'ENG' ? dictionary.ENG.optShirtLight : dictionary.NEP.optShirtLight}</option>
+                        </select>
+                    </div>
+                `;
+            } else if (service === 'LICENSE') {
+                document.getElementById('tab-license').classList.add('active');
+                formFields.innerHTML = `
+                    <div class="form-group">
+                        <label>${currentLanguage === 'ENG' ? "Enter License Identity Document Number:" : "सवारी चालक अनुमति-पत्र नम्बर राख्नुहोस्:"}</label>
+                        <input type="text" id="input-license-id" placeholder="e.g. 01-06-00000000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>${currentLanguage === 'ENG' ? "Do you possess verified Blood Group Documentation?" : "के तपाईंसँग प्रमाणित रक्त समूह सम्बन्धी आधिकारिक स्वास्थ्य प्रतिवेदन छ?"}</label>
+                        <select id="input-blood-report">
+                            <option value="yes">${currentLanguage === 'ENG' ? "Yes, Official Medical Report Attached" : "हो, स्वास्थ्य रिपोर्ट संलग्न छ"}</option>
+                            <option value="no">${currentLanguage === 'ENG' ? "No, Missing Document" : "छैन, रिपोर्ट उपलब्ध छैन"}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>${currentLanguage === 'ENG' ? "Do you have any unresolved Traffic Violations (Challan blocks)?" : "तपाईंको नाममा ट्राफिक जरिवाना (Challan) बाँकी छ?"}</label>
+                        <select id="input-challan">
+                            <option value="no">${currentLanguage === 'ENG' ? "No Outstanding Citations Registered" : "छैन / सबै जरिवाना फस्यौट भइसकेको छ"}</option>
+                            <option value="yes">${currentLanguage === 'ENG' ? "Yes, Unpaid Record Active" : "हो, जरिवाना बुझाउन बाँकी छ"}</option>
+                        </select>
+                    </div>
+                `;
+            } else if (service === 'NID') {
+                document.getElementById('tab-nid').classList.add('active');
+                formFields.innerHTML = `
+                    <div class="form-group">
+                        <label>${currentLanguage === 'ENG' ? "Are you applying within your Citizenship Issuing District Network?" : "तपाईं आफ्नो नागरिकता जारी भएको गृह जिल्लाबाटै आवेदन दिँदै हुनुहुन्छ?"}</label>
+                        <select id="input-district-match">
+                            <option value="yes">${currentLanguage === 'ENG' ? "Yes, Matching Home Geographic Circle" : "हो, गृह जिल्लाबाटै आवेदन दिँदैछु"}</option>
+                            <option value="no">${currentLanguage === 'ENG' ? "No, Applying from External District Hub" : "होइन, म अन्य जिल्लाको केन्द्रबाट भर्दैछु"}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>${currentLanguage === 'ENG' ? "Do you possess an official Migration (Basai-Sarai) or Marriage Registration Certificate?" : "बसाईं-सराई वा विवाह दर्ताको आधिकारिक प्रमाणपत्र साथमा छ?"}</label>
+                        <select id="input-migration-cert">
+                            <option value="yes">${currentLanguage === 'ENG' ? "Yes, Supplemental Record Present" : "हो, प्रमाणपत्र साथमा छ"}</option>
+                            <option value="no">${currentLanguage === 'ENG' ? "No Supporting Certificates Attached" : "छैन / लागु हुँदैन"}</option>
+                        </select>
+                    </div>
+                `;
+            }
+        }
+
+        // Expanded Rules Validation Processing Engine
+        function executePreAudit(event) {
+            event.preventDefault();
+            
+            updateJourneyUI(3); // Update to Step 2: Validation Check
+
+            const reportCard = document.getElementById('audit-report-card');
+            const reportBadge = document.getElementById('report-badge');
+            const reportMeta = document.getElementById('report-meta');
+            const reportResults = document.getElementById('report-checklist-results');
+
+            reportCard.style.display = 'block';
+            let validationMasterFlag = true;
+            let outputContent = '';
+
+            const appCitizenName = document.getElementById('input-citizen-name').value.trim();
+            const appCitizenAge = parseInt(document.getElementById('input-citizen-age').value) || 0;
+
+            const dateStamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+            reportMeta.innerHTML = `${currentLanguage === 'ENG' ? 'Pre-Audit Verification Logged' : 'पूर्व-लेखापरीक्षण समय रसिद'}: ${dateStamp} UTC | Module Zone: ${activeServiceState}`;
+
+            // Global Base Check: Dynamic Interactive Photo Dimension Validation Matrix Rule
+            if (isUploadedPhotoValidSize === true) {
+                outputContent += `<div class="checklist-item pass"><span class="icon">✔</span> <span>[PASS] Photo Dimensions Verification: Asset parameters resolve perfectly to standard 4x4 cm bounding ruleset.</span></div>`;
+            } else if (isUploadedPhotoValidSize === false) {
+                validationMasterFlag = false;
+                outputContent += `<div class="checklist-item fail"><span class="icon">✘</span> <span>[CRITICAL REJECTION] Photo Dimension Constraint Error. The asset fails 4x4 cm checks. Please update file before booking government counter time slots.</span></div>`;
+            } else {
+                outputContent += `<div class="checklist-item warn"><span class="icon">⚠</span> <span>[WARNING] No physical biometric file uploaded for structural dimensions matrix checks. Defaulting to form parameters.</span></div>`;
+            }
+
+            if (activeServiceState === 'PASSPORT') {
+                const nidVal = document.getElementById('input-nid').value.trim();
+                const voucherVal = document.getElementById('input-voucher').value;
+                const shirtVal = document.getElementById('input-shirt-color').value;
+
+                // Document and Completeness check rule strings
+                if (nidVal.length === 10 && /^\d+$/.test(nidVal)) {
+                    outputContent += `<div class="checklist-item pass"><span class="icon">✔</span> <span>[PASS] National ID String Registration Key Structure Validated (10/10 Numeric Vector).</span></div>`;
+                } else {
+                    validationMasterFlag = false;
+                    outputContent += `<div class="checklist-item fail"><span class="icon">✘</span> <span>[CRITICAL REJECTION] National Identification Number string parameter violation. Length must evaluate to exactly 10 integers.</span></div>`;
+                }
+
+                if (voucherVal === 'yes') {
+                    outputContent += `<div class="checklist-item pass"><span class="icon">✔</span> <span>[PASS] Financial Pre-Receipt Token Verified for Counter Admission.</span></div>`;
+                } else {
+                    validationMasterFlag = false;
+                    outputContent += `<div class="checklist-item fail"><span class="icon">✘</span> <span>[REJECTION RISK] Missing state banking voucher. Frontline counter operations will cancel file handling instantly.</span></div>`;
+                }
+
+                if (shirtVal === 'no') {
+                    outputContent += `<div class="checklist-item pass"><span class="icon">✔</span> <span>[PASS] Photo Biometric Chromatic Contrast Criteria Approved (Dark clothing garment chosen).</span></div>`;
+                } else {
+                    validationMasterFlag = false;
+                    outputContent += `<div class="checklist-item fail"><span class="icon">✘</span> <span>[BIOMETRIC REJECTION RISK] White apparel selection matching white capture capture backdrop screens will crash passport rendering hardware. Darker garment required.</span></div>`;
+                }
+
+            } else if (activeServiceState === 'LICENSE') {
+                const challanVal = document.getElementById('input-challan').value;
+                const bloodVal = document.getElementById('input-blood-report').value;
+                const licenseIdStr = document.getElementById('input-license-id').value.trim();
+
+                if (licenseIdStr.length > 5) {
+                    outputContent += `<div class="checklist-item pass"><span class="icon">✔</span> <span>[PASS] Form completeness metrics: Historical license data entry verified.</span></div>`;
+                } else {
+                    validationMasterFlag = false;
+                    outputContent += `<div class="checklist-item fail"><span class="icon">✘</span> <span>[CRITICAL ERROR] Invalid License Sequence String. Form cannot map configuration profile.</span></div>`;
+                }
+
+                if (bloodVal === 'yes') {
+                    outputContent += `<div class="checklist-item pass"><span class="icon">✔</span> <span>[PASS] Eligibility checked: Medical Blood Group Laboratory Report verified.</span></div>`;
+                } else {
+                    validationMasterFlag = false;
+                    outputContent += `<div class="checklist-item fail"><span class="icon">✘</span> <span>[REJECTION RISK] Missing medical verification chart. Counter desks require physical lab records for data adjustments.</span></div>`;
+                }
+
+                if (challanVal === 'no') {
+                    outputContent += `<div class="checklist-item pass"><span class="icon">✔</span> <span>[PASS] Inter-Agency Central Database Evaluation Complete. No active traffic citation barriers found.</span></div>`;
+                } else {
+                    validationMasterFlag = false;
+                    outputContent += `<div class="checklist-item fail"><span class="icon">✘</span> <span>[HARD INTERFACE LOCK] Outstanding unpaid Challan recorded. Clearing traffic citations via online municipal streams is a mandatory gatekeeping checkpoint.</span></div>`;
+                }
+
+            } else if (activeServiceState === 'NID') {
+                const districtVal = document.getElementById('input-district-match').value;
+                const migrationVal = document.getElementById('input-migration-cert').value;
+
+                // Slide Requirement: Age eligibility validation check constraint
+                if (appCitizenAge >= 16) {
+                    outputContent += `<div class="checklist-item pass"><span class="icon">✔</span> <span>[PASS] Demographic eligibility matching National Identification Registry age structure thresholds (Age ${appCitizenAge} >= 16).</span></div>`;
+                } else {
+                    validationMasterFlag = false;
+                    outputContent += `<div class="checklist-item fail"><span class="icon">✘</span> <span>[AGE INELIGIBILITY] National ID framework requires applicant entities to meet standard 16 years lifecycle age criteria.</span></div>`;
+                }
+
+                if (districtVal === 'yes') {
+                    outputContent += `<div class="checklist-item pass"><span class="icon">✔</span> <span>[PASS] Jurisdictional Area Bounds Validated. Proceeding to normal counter allocation loop.</span></div>`;
+                } else {
+                    outputContent += `<div class="checklist-item warn"><span class="icon">⚠</span> <span>[ROUTING ALTERATION] Cross-District Application Node Triggered. Access requires supplemental administrative records.</span></div>`;
+                    if (migrationVal === 'yes') {
+                        outputContent += `<div class="checklist-item pass"><span class="icon">✔</span> <span>[PASS] Relational Document Match: Migration (Basai-Sarai) or Marriage proof logged for submission profile.</span></div>`;
+                    } else {
+                        validationMasterFlag = false;
+                        outputContent += `<div class="checklist-item fail"><span class="icon">✘</span> <span>[JURISDICTION BLOCK] Out-of-district submissions cannot be evaluated unless matching Migration or Marriage certificates are verified.</span></div>`;
+                    }
+                }
+            }
+
+            // Map and Render Readiness Summary parameters details matching Slide Mockup
+            document.getElementById('summary-service-type').innerText = activeServiceState + " Verification Desk Portal";
+            document.getElementById('summary-citizen-name').innerText = appCitizenName;
+
+            if (validationMasterFlag) {
+                reportBadge.className = "status-badge status-pass";
+                reportBadge.innerText = currentLanguage === 'ENG' ? "COMPLIANT / GATEWAY OPEN" : "अनुपालन स्वीकृत";
+                document.getElementById('summary-metrics-output').innerText = currentLanguage === 'ENG' ? "✔ 100% Ready for Submission" : "✔ १००% बुझाउन तयार";
+                document.getElementById('summary-metrics-output').style.color = "var(--success-green)";
+                updateJourneyUI(4); // Advance to Step 3 & 4: Completed Compliance state
+            } else {
+                reportBadge.className = "status-badge status-fail";
+                reportBadge.innerText = currentLanguage === 'ENG' ? "REJECTION RISK TRACKED" : "त्रुटि फेला पर्यो";
+                document.getElementById('summary-metrics-output').innerText = currentLanguage === 'ENG' ? "✘ Issues Identified. Fix before visiting office." : "✘ त्रुटिहरू फेला परे। कार्यालय जानु अघि सच्याउनुहोस्।";
+                document.getElementById('summary-metrics-output').style.color = "var(--accent-red)";
+            }
+            
+            reportResults.innerHTML = outputContent;
+            reportCard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Presentation Mockup PDF Readiness Summary Exporter File Logic
+        function triggerReportDownload() {
+            const clientName = document.getElementById('summary-citizen-name').innerText;
+            const targetWorkflow = document.getElementById('summary-service-type').innerText;
+            const scoreState = document.getElementById('summary-metrics-output').innerText;
+            
+            const rawLogTextNodes = document.querySelectorAll('#report-checklist-results .checklist-item');
+            let innerContentLogs = '';
+            rawLogTextNodes.forEach((node, i) => {
+                innerContentLogs += `${i+1}. ${node.innerText}\n`;
+            });
+
+            const textOutputPayload = `============================================================
+             KAGAJ-PATRA SAHAYOGI PORTAL REPORT             
+         "सही कागज, सही पटक" — Digital Compliance Platform 
+============================================================
+[SYSTEM TRANSACTION ID]: KPS-MVP-LOG-2026-X89
+[GENERATION DATE]: ${new Date().toLocaleDateString()}
+[CITIZEN APPLICANT]: ${clientName}
+[TARGET ADMINISTRATIVE ENDPOINT]: ${targetWorkflow}
+[COMPLIANCE MATRIX SCORE]: ${scoreState}
+
+------------------------------------------------------------
+PRE-AUDIT VERIFICATION LOG LINES:
+------------------------------------------------------------
+${innerContentLogs}
+------------------------------------------------------------
+This system log summarizes parameters evaluated by pre-submission rule layers. Present this file summary data to administration routing desks to facilitate expedited track clearance protocols.
+============================================================`;
+
+            const dataBlob = new Blob([textOutputPayload], { type: 'text/plain' });
+            const temporaryAnchorNode = document.createElement('a');
+            temporaryAnchorNode.href = URL.createObjectURL(dataBlob);
+            temporaryAnchorNode.download = `KPS_Readiness_Summary_${clientName.replace(/\s+/g, '_')}.txt`;
+            temporaryAnchorNode.click();
+        }
+
+        function processCitizenQuery() {
+            const userInput = document.getElementById('chat-user-input');
+            const chatBox = document.getElementById('chat-box');
+            const queryText = userInput.value.trim();
+
+            if (!queryText) return;
+
+            const userBubble = document.createElement('div');
+            userBubble.className = 'msg user';
+            userBubble.innerText = queryText;
+            chatBox.appendChild(userBubble);
+
+            const semanticPatterns = [
+                { matchRule: /fee|rajaswa|दस्तुर|पैसा|मूल्य|राजस्व/i, ENG: "e-Passport pricing structure: Standard dispatch runs at NRs. 5,000 (3-week pipeline). Expedited processing scales to NRs. 10,000 (2-day terminal loop).", NEP: "राहदानी दस्तुर: साधारण आवेदनको लागि रु. ५,००० (३ हप्ता समय) वा द्रुत सेवा आपतकालिन आवेदनको लागि रु. १०,००० (२ दिन) राजस्व लाग्दछ ।" },
+                { matchRule: /photo|clothing|shirt|लुगा|फोटो|पोसाक|कपडा/i, ENG: "State biometric capture rules mandate deep clothing options (black or dark blue) to provide sufficient contrast against clean white backing panels.", NEP: "बायोमेट्रिक फोटोको नियम अनुसार सेतो पृष्ठभूमिमा स्पष्ट देखिन गाढा रङको (कालो वा नीलो) कपडा लगाउनु अनिवार्य छ । हल्का लुगा स्वीकृत हुँदैन ।" },
+                { matchRule: /nid|परिचयपत्र|identity|n i d|राष्ट्रिय/i, ENG: "National ID enrollment pipelines dictate physical delivery of your original Nepalese Citizenship Certificate, ancestral tracking data, and local municipal authorization papers. Minimum registration age eligibility is 16.", NEP: "राष्ट्रिय परिचयपत्र दर्ताको लागि सक्कल नागरिकता प्रमाणपत्र, आमाबाबुको परिचयपत्र विवरण र आवश्यक उमेर मापदण्ड कम्तीमा १६ वर्ष पुरा भएको हुनुपर्दछ।" },
+                { matchRule: /challan|fine|ट्राफिक|जरिवाना|चित|chit/i, ENG: "DoTM database gateways reject renewals instantly if linked profiles show open citation points. Ensure fines are cleared over eSewa/Khalti digital modules first.", NEP: "यातायात कार्यालयको सुशासन नियम अनुसार कुनै पनि ट्राफिक जरिवाना (Challan) बाँकी भएमा नवीकरण रोकिन्छ । पहिले डिजिटल माध्यमबाट जरिवाना फस्यौट गर्नुहोस् ।" }
+            ];
+
+            let textResponse = currentLanguage === 'ENG'
+                ? "Keyword mismatch across local knowledge matrices. Try phrases like 'fee', 'photo', 'NID', or 'challan'."
+                : "विवरण प्राप्त हुन सकेन । कृपया मुख्य शब्दहरू प्रयोग गर्नुहोस् (जस्तै: दस्तुर, फोटो, परिचयपत्र, वा जरिवाना) ।";
+
+            for (let matrix of semanticPatterns) {
+                if (matrix.matchRule.test(queryText)) {
+                    textResponse = currentLanguage === 'ENG' ? matrix.ENG : matrix.NEP;
+                    break;
+                }
+            }
+
+            setTimeout(() => {
+                const botBubble = document.createElement('div');
+                botBubble.className = 'msg bot';
+                botBubble.innerText = textResponse;
+                chatBox.appendChild(botBubble);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 300);
+
+            userInput.value = '';
+        }
+
+        function toggleLanguage() {
+            if (currentLanguage === 'ENG') {
+                currentLanguage = 'NEP';
+                document.getElementById('lang-btn').innerText = "English";
+                
+                document.getElementById('gov-strip').innerText = dictionary.NEP.govStrip;
+                document.getElementById('main-title').innerText = dictionary.NEP.mainTitle;
+                document.getElementById('main-subtitle').innerText = dictionary.NEP.mainSubtitle;
+                document.getElementById('txt-gov-subtext').innerText = dictionary.NEP.txtGovSubtext;
+                document.getElementById('txt-gov-subtext-reg').innerText = dictionary.NEP.txtGovSubtextReg;
+                document.getElementById('txt-login-header').innerText = dictionary.NEP.txtLoginHeader;
+                document.getElementById('txt-reg-header').innerText = dictionary.NEP.txtRegHeader;
+                document.getElementById('txt-portal-desc').innerText = dictionary.NEP.txtPortalDesc;
+                document.getElementById('txt-portal-desc-reg').innerText = dictionary.NEP.txtPortalDescReg;
+                document.getElementById('lbl-auth-email').innerText = dictionary.NEP.lblAuthEmail;
+                document.getElementById('lbl-auth-pass').innerText = dictionary.NEP.lblAuthPass;
+                document.getElementById('lbl-reg-name').innerText = dictionary.NEP.lblRegName;
+                document.getElementById('lbl-reg-email').innerText = dictionary.NEP.lblRegEmail;
+                document.getElementById('lbl-reg-pass').innerText = dictionary.NEP.lblRegPass;
+                document.getElementById('btn-login-action').innerText = dictionary.NEP.btnLoginAction;
+                document.getElementById('btn-reg-action').innerText = dictionary.NEP.btnRegAction;
+                document.getElementById('txt-toggle-to-reg').innerText = dictionary.NEP.txtToggleToReg;
+                document.getElementById('txt-toggle-to-login').innerText = dictionary.NEP.txtToggleToLogin;
+                document.getElementById('sect-problem-title').innerText = dictionary.NEP.sectProblemTitle;
+                document.getElementById('sect-select-title').innerText = dictionary.NEP.sectSelectTitle;
+                document.getElementById('sect-form-title').innerText = dictionary.NEP.sectFormTitle;
+                document.getElementById('btn-run-audit').innerText = dictionary.NEP.btnRunAudit;
+                document.getElementById('report-title').innerText = dictionary.NEP.reportTitle;
+                document.getElementById('chat-title').innerText = dictionary.NEP.chatTitle;
+                document.getElementById('chat-user-input').placeholder = dictionary.NEP.chatPlaceholder;
+                document.getElementById('chat-send-btn').innerText = dictionary.NEP.chatSend;
+                document.getElementById('bot-welcome').innerText = dictionary.NEP.botWelcome;
+                document.getElementById('session-user-lbl').innerText = dictionary.NEP.sessionUserLbl;
+                document.getElementById('session-logout-btn').innerText = dictionary.NEP.sessionLogoutBtn;
+                document.getElementById('lbl-citizen-fullname').innerText = dictionary.NEP.lblCitizenFullname;
+                document.getElementById('lbl-citizen-age').innerText = dictionary.NEP.lblCitizenAge;
+                document.getElementById('lbl-photo-upload-mock').innerText = dictionary.NEP.lblPhotoUploadMock;
+                document.getElementById('lbl-photo-criteria-hint').innerText = dictionary.NEP.lblPhotoCriteriaHint;
+                document.getElementById('lbl-summary-title').innerText = dictionary.NEP.lblSummaryTitle;
+            } else {
+                currentLanguage = 'ENG';
+                document.getElementById('lang-btn').innerText = "नेपाली";
+                
+                document.getElementById('gov-strip').innerText = dictionary.ENG.govStrip;
+                document.getElementById('main-title').innerText = dictionary.ENG.mainTitle;
+                document.getElementById('main-subtitle').innerText = dictionary.ENG.mainSubtitle;
+                document.getElementById('txt-gov-subtext').innerText = dictionary.ENG.txtGovSubtext;
+                document.getElementById('txt-gov-subtext-reg').innerText = dictionary.ENG.txtGovSubtextReg;
+                document.getElementById('txt-login-header').innerText = dictionary.ENG.txtLoginHeader;
+                document.getElementById('txt-reg-header').innerText = dictionary.ENG.txtRegHeader;
+                document.getElementById('txt-portal-desc').innerText = dictionary.ENG.txtPortalDesc;
+                document.getElementById('txt-portal-desc-reg').innerText = dictionary.ENG.txtPortalDescReg;
+                document.getElementById('lbl-auth-email').innerText = dictionary.ENG.lblAuthEmail;
+                document.getElementById('lbl-auth-pass').innerText = dictionary.ENG.lblAuthPass;
+                document.getElementById('lbl-reg-name').innerText = dictionary.ENG.lblRegName;
+                document.getElementById('lbl-reg-email').innerText = dictionary.ENG.lblRegEmail;
+                document.getElementById('lbl-reg-pass').innerText = dictionary.ENG.lblRegPass;
+                document.getElementById('btn-login-action').innerText = dictionary.ENG.btnLoginAction;
+                document.getElementById('btn-reg-action').innerText = dictionary.ENG.btnRegAction;
+                document.getElementById('txt-toggle-to-reg').innerText = dictionary.ENG.txtToggleToReg;
+                document.getElementById('txt-toggle-to-login').innerText = dictionary.ENG.txtToggleToLogin;
+                document.getElementById('sect-problem-title').innerText = dictionary.ENG.sectProblemTitle;
+                document.getElementById('sect-select-title').innerText = dictionary.ENG.sectSelectTitle;
+                document.getElementById('sect-form-title').innerText = dictionary.ENG.sectFormTitle;
+                document.getElementById('btn-run-audit').innerText = dictionary.ENG.btnRunAudit;
+                document.getElementById('report-title').innerText = dictionary.ENG.reportTitle;
+                document.getElementById('chat-title').innerText = dictionary.ENG.chatTitle;
+                document.getElementById('chat-user-input').placeholder = dictionary.ENG.chatPlaceholder;
+                document.getElementById('chat-send-btn').innerText = dictionary.ENG.chatSend;
+                document.getElementById('bot-welcome').innerText = dictionary.ENG.botWelcome;
+                document.getElementById('session-user-lbl').innerText = dictionary.ENG.sessionUserLbl;
+                document.getElementById('session-logout-btn').innerText = dictionary.ENG.sessionLogoutBtn;
+                document.getElementById('lbl-citizen-fullname').innerText = dictionary.ENG.lblCitizenFullname;
+                document.getElementById('lbl-citizen-age').innerText = dictionary.ENG.lblCitizenAge;
+                document.getElementById('lbl-photo-upload-mock').innerText = dictionary.ENG.lblPhotoUploadMock;
+                document.getElementById('lbl-photo-criteria-hint').innerText = dictionary.ENG.lblPhotoCriteriaHint;
+                document.getElementById('lbl-summary-title').innerText = dictionary.ENG.lblSummaryTitle;
+            }
+            switchService(activeServiceState);
+        }
+    </script>
+</body>
+</html>
